@@ -104,7 +104,7 @@ export default function AdminDashboard() {
         // Update existing role
         const { error } = await supabase
           .from('user_roles')
-          .update({ role: newRole, course_id: null })
+          .update({ role: newRole, course_id: null } as any)
           .eq('user_id', userId);
 
         if (error) throw error;
